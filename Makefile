@@ -10,7 +10,7 @@ migrate:
 	uv run python manage.py migrate
 
 build-css:
-	uv run python manage.py tailwind build
+	uv run python manage.py tailwind build --force
 
 build:
 	./build.sh
