@@ -6,20 +6,20 @@ from .models import User
 class UserRegisterForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ("username", "first_name", "last_name")
+        fields = ("first_name", "last_name", "username")
         labels = {
-            "username": _("Имя пользователя"),
             "first_name": _("Имя"),
             "last_name": _("Фамилия"),
+            "username": _("Имя пользователя"),
         }
 
 
 class UserUpdateForm(UserChangeForm):
     class Meta(UserChangeForm.Meta):
         model = User
-        fields = ("username", "first_name", "last_name")
+        fields = ("first_name", "last_name", "username")
         labels = {
-            "username": _("Имя пользователя"),
             "first_name": _("Имя"),
             "last_name": _("Фамилия"),
+            "username": _("Имя пользователя"),
         }
