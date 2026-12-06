@@ -18,6 +18,9 @@ build:
 setup: install collectstatic migrate
 	@echo "setup complete."
 
+test:
+	uv run python manage.py test
+
 run:
 	uv run python manage.py runserver
 

@@ -34,6 +34,11 @@ class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixi
         return self.request.user.pk == self.kwargs["pk"]
 
     def handle_no_permission(self):
+        # Если пользователь не залогинен, то отдаем работу LoginRequiredMixin
+        if not self.request.user.is_authenticated:
+            return super().handle_no_permission()
+
+        # Если залогинен, но это чужой профиль
         messages.error(self.request, "У вас нет прав для изменения")
         return redirect("user_list")
 
@@ -48,6 +53,11 @@ class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixi
         return self.request.user.pk == self.kwargs["pk"]
 
     def handle_no_permission(self):
+        # Если пользователь не залогинен, то отдаем работу LoginRequiredMixin
+        if not self.request.user.is_authenticated:
+            return super().handle_no_permission()
+
+        # Если залогинен, но это чужой профиль
         messages.error(self.request, "У вас нет прав для изменения")
         return redirect("user_list")
 

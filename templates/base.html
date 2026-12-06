@@ -8,11 +8,12 @@
     {% tailwind_css %}
 </head>
 <body class="min-h-screen">
-    <nav class="bg-white shadow-md">
+    <nav class="bg-gray-50 shadow-md">
         <div class="px-6 py-3 flex items-center justify-between">
             <div class="flex items-center gap-4">
                 <a href="/" class="text-lg font-bold text-gray-800">Менеджер задач</a>
                 <a href="{% url 'user_list' %}" class="text-gray-700 hover:text-gray-900">Пользователи</a>
+                <a href="{% url 'status_list' %}" class="text-gray-700 hover:text-gray-900">Статусы</a>
             </div>
             <div class="flex items-center gap-4">
                 {% if user.is_authenticated %}
@@ -28,7 +29,7 @@
         </div>
     </nav>
 
-    <main class="container mx-auto px-4 py-8">
+    <main class="max-w-5xl container mx-auto px-4 py-8">
         {# Flash-сообщения #}
         {% if messages %}
             {% for message in messages %}
@@ -41,7 +42,7 @@
             {% endfor %}
         {% endif %}
 
-        <div class="md:ml-36">{% block content %}{% endblock %}</div>
+        {% block content %}{% endblock %}
     </main>
 </body>
 </html>

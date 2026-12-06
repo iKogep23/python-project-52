@@ -23,6 +23,7 @@ urlpatterns = [
     path('', TemplateView.as_view(template_name='index.html'), name='index'),
     path('admin/', admin.site.urls),
     path('users/', include("users.urls")),
+    path('statuses/', include('statuses.urls')),
     path('login/', CustomLoginView.as_view(), name="login"),
     path('logout/', CustomLogoutView.as_view(), name="logout"),
 ]
