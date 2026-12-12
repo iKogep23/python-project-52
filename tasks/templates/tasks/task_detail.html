@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Просмотр задачи{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold text-gray-800 mb-6">{{ task.name }}</h1>
+<div class="bg-white shadow-md rounded p-6 max-w-2xl">
+    <p class="mb-2"><strong>Описание:</strong> {{ task.description|default:"—" }}</p>
+    <p class="mb-2"><strong>Статус:</strong> {{ task.status.name }}</p>
+    <p class="mb-2"><strong>Автор:</strong> {{ task.author.username }}</p>
+    <p class="mb-2"><strong>Исполнитель:</strong> {{ task.assignee.username|default:"—" }}</p>
+    <p class="mb-2"><strong>Метки:</strong> 
+        {% for label in task.labels.all %}
+            {{ label.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            —
+        {% endfor %}
+    </p>
+    <p class="mb-4"><strong>Дата создания:</strong> {{ task.created_at|date:"d.m.Y H:i" }}</p>
+    <a href="{% url 'task_list' %}" class="text-blue-600 hover:underline">← Назад к списку</a>
+</div>
+{% endblock %}

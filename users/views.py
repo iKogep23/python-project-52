@@ -2,6 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.db.models import ProtectedError
 from django.shortcuts import redirect
 from django.contrib import messages
 from django.contrib.auth.views import LoginView, LogoutView
@@ -48,6 +49,13 @@ class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixi
     template_name = "users/user_delete.html"
     success_url = reverse_lazy("user_list")
     success_message = "Пользователь успешно удален"
+
+    def post(self, request, *args, **kwargs):
+        try:
+            return super().post(request, *args, **kwargs)
+        except ProtectedError:
+            messages.error(request, "Невозможно удалить пользователя")
+            return redirect("user_list")
 
     def test_func(self):
         return self.request.user.pk == self.kwargs["pk"]

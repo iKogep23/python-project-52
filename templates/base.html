@@ -14,12 +14,13 @@
                 <a href="/" class="text-lg font-bold text-gray-800">Менеджер задач</a>
                 <a href="{% url 'user_list' %}" class="text-gray-700 hover:text-gray-900">Пользователи</a>
                 <a href="{% url 'status_list' %}" class="text-gray-700 hover:text-gray-900">Статусы</a>
+                <a href="{% url 'task_list' %}" class="text-gray-700 hover:text-gray-900">Задачи</a>
             </div>
             <div class="flex items-center gap-4">
                 {% if user.is_authenticated %}
                     <form method="post" action="{% url 'logout' %}" class="inline">
                         {% csrf_token %}
-                        <button type="submit" class="text-gray-700 hover:text-gray-900">Выход</button>
+                        <button type="submit" class="text-gray-700 hover:text-gray-900 cursor-pointer">Выход</button>
                     </form>
                 {% else %}
                     <a href="{% url 'login' %}" class="text-gray-700 hover:text-gray-900">Вход</a>
