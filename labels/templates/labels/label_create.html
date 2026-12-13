@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Создать метку{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold text-gray-800 mb-6">Создать метку</h1>
+<form method="post" class="max-w-lg">
+    {% csrf_token %}
+    {% for field in form %}
+        <div class="mb-4">
+            <label for="{{ field.id_for_label }}" class="block text-gray-700 mb-1">{{ field.label }}:</label>
+            {{ field }}
+            {% if field.errors %}<p class="text-red-600 text-sm mt-1">{{ field.errors.0 }}</p>{% endif %}
+        </div>
+    {% endfor %}
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mt-2">Создать</button>
+</form>
+{% endblock %}

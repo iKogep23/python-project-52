@@ -15,6 +15,7 @@
                 <a href="{% url 'user_list' %}" class="text-gray-700 hover:text-gray-900">Пользователи</a>
                 <a href="{% url 'status_list' %}" class="text-gray-700 hover:text-gray-900">Статусы</a>
                 <a href="{% url 'task_list' %}" class="text-gray-700 hover:text-gray-900">Задачи</a>
+                <a href="{% url 'label_list' %}" class="text-gray-700 hover:text-gray-900">Метки</a>
             </div>
             <div class="flex items-center gap-4">
                 {% if user.is_authenticated %}

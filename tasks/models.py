@@ -1,16 +1,10 @@
 from django.db import models
 from django.contrib.auth import get_user_model
 from statuses.models import Status
+from labels.models import Label
+
 
 User = get_user_model()
-
-
-class Label(models.Model):
-    name = models.CharField(max_length=100, unique=True, verbose_name="Имя")
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return self.name
 
 
 class Task(models.Model):
