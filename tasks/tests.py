@@ -2,7 +2,8 @@ from django.test import TestCase
 from django.urls import reverse
 from users.models import User
 from statuses.models import Status
-from .models import Task, Label
+from labels.models import Label
+from .models import Task
 
 
 class TaskCRUDTest(TestCase):
@@ -56,3 +57,49 @@ class TaskCRUDTest(TestCase):
         self.assertRedirects(response, reverse("user_list"))
         self.assertContains(response, "Невозможно удалить пользователя")
         self.assertTrue(User.objects.filter(pk=self.user1.pk).exists())
+
+
+class TaskFilterTest(TestCase):
+    def setUp(self):
+        self.user1 = User.objects.create_user(username="user1", password="Test-Password123!")
+        self.user2 = User.objects.create_user(username="user2", password="Test-Password123!")
+        self.status_new = Status.objects.create(name="Новый")
+        self.status_done = Status.objects.create(name="Завершен")
+        self.label = Label.objects.create(name="Баг")
+
+        self.task1 = Task.objects.create(
+            name="Задача 1", status=self.status_new, author=self.user1, assignee=self.user1
+        )
+        self.task2 = Task.objects.create(
+            name="Задача 2", status=self.status_done, author=self.user2, assignee=self.user2
+        )
+        self.task1.labels.add(self.label)
+
+        self.client.login(username="user1", password="Test-Password123!")
+
+    def test_filter_by_status(self):
+        response = self.client.get(reverse("task_list"), {"status": self.status_new.pk})
+        self.assertContains(response, "Задача 1")
+        self.assertNotContains(response, "Задача 2")
+
+    def test_filter_by_assignee(self):
+        response = self.client.get(reverse("task_list"), {"assignee": self.user1.pk})
+        self.assertContains(response, "Задача 1")
+        self.assertNotContains(response, "Задача 2")
+
+    def test_filter_by_label(self):
+        response = self.client.get(reverse("task_list"), {"labels": self.label.pk})
+        self.assertContains(response, "Задача 1")
+        self.assertNotContains(response, "Задача 2")
+
+    def test_filter_own_tasks(self):
+        # user1 залогинен, own=on должен показать только его задачи
+        response = self.client.get(reverse("task_list"), {"own": "on"})
+        self.assertContains(response, "Задача 1")
+        self.assertNotContains(response, "Задача 2")
+
+    def test_filter_own_tasks_unchecked(self):
+        # Без own — видны все задачи
+        response = self.client.get(reverse("task_list"))
+        self.assertContains(response, "Задача 1")
+        self.assertContains(response, "Задача 2")
