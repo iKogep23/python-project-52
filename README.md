@@ -172,7 +172,7 @@ make lint
 </details>
 
 <details>
-<summary style="font-size:x-large;"><b>Automatic Hexlet tests</b></summary>
+<summary style="font-size:xx-large;"><b>Automatic Hexlet tests</b></summary>
 
 Tests run on every commit. They are triggered by `.github/workflows/hexlet-check.yml` — do not delete or rename this file or the repository.
 
