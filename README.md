@@ -100,7 +100,8 @@ There are two database options supported in this project: **PostgreSQL** and **S
    ```
    By default, the server will be available at http://127.0.0.1:8000/
 
-<details>## Useful commands
+<details>
+<summary>## Useful commands</summary>
 
 | Command | Description |
 | :--- | :--- |
@@ -115,7 +116,8 @@ There are two database options supported in this project: **PostgreSQL** and **S
 | `make render-start` | Start Gunicorn server (used in production) |
 </details>
 
-<details>## Environment Variables
+<details>
+<summary>## Environment Variables</summary>
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
@@ -149,7 +151,8 @@ make lint
 - Task CRUD, deletion only by the author, automatic author assignment
 - Task filtering: by status, assignee, label, and "only my tasks"
 
-<details>## Project Structure
+<details>
+<summary>## Project Structure</summary>
 
 ```text
 .
@@ -169,9 +172,9 @@ make lint
 </details>
 
 <details>
-<summary>Автоматические тесты Хекслета</summary>
+<summary>Automatic Hexlet tests</summary>
 
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
+Tests run on every commit. They are triggered by `.github/workflows/hexlet-check.yml` — do not delete or rename this file or the repository.
 
 </details>
 
