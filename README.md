@@ -101,7 +101,7 @@ There are two database options supported in this project: **PostgreSQL** and **S
    By default, the server will be available at http://127.0.0.1:8000/
 
 <details>
-<summary style="font-size:x-large;"><b>Useful commands</b></summary>
+<summary><h2>Useful commands</h2></summary>
 
 | Command | Description |
 | :--- | :--- |
