@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+import sentry_sdk
 import dj_database_url
 from dotenv import load_dotenv
 
@@ -160,3 +161,14 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+sentry_sdk.init(
+    dsn=os.environ.get("SENTRY_DSN"),
+    # To customize collected data (user info, request bodies, AI inputs/outputs),
+    # see https://docs.sentry.io/platforms/python/data-management/data-collected/
+    # data_collection={"user_info": False},
+    traces_sample_rate=0.0,  # отключает performance-трейсинг
+    send_default_pii=True,  # разрешает отправлять персональные данные пользователя (PII — Personally Identifiable Information) в отчётах об ошибках
+    environment=os.environ.get("SENTRY_ENVIRONMENT", "development"),  # помечает каждое событие тегом окружения (например, production, staging, development)
+)
