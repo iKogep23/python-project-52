@@ -20,9 +20,6 @@ from django.views.generic import TemplateView
 from users.views import CustomLoginView, CustomLogoutView
 
 
-def trigger_error(request):  # Функция для проверки работы sentry
-    division_by_zero = 1 / 0
-
 urlpatterns = [
     path('', TemplateView.as_view(template_name='index.html'), name='index'),
     path('admin/', admin.site.urls),
@@ -32,5 +29,4 @@ urlpatterns = [
     path('labels/', include('labels.urls')),
     path('login/', CustomLoginView.as_view(), name="login"),
     path('logout/', CustomLogoutView.as_view(), name="logout"),
-    path('sentry-debug/', trigger_error),
 ]
