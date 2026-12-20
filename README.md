@@ -101,7 +101,7 @@ There are two database options supported in this project: **PostgreSQL** and **S
    By default, the server will be available at http://127.0.0.1:8000/
 
 <details>
-<summary>## Useful commands</summary>
+<summary style="font-size:larger;"><b>Useful commands</b></summary>
 
 | Command | Description |
 | :--- | :--- |
@@ -117,7 +117,7 @@ There are two database options supported in this project: **PostgreSQL** and **S
 </details>
 
 <details>
-<summary>## Environment Variables</summary>
+<summary style="font-size:larger;"><b>Environment Variables</b></summary>
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
@@ -152,7 +152,7 @@ make lint
 - Task filtering: by status, assignee, label, and "only my tasks"
 
 <details>
-<summary>## Project Structure</summary>
+<summary style="font-size:larger;"><b>Project Structure</b></summary>
 
 ```text
 .
@@ -172,7 +172,7 @@ make lint
 </details>
 
 <details>
-<summary>Automatic Hexlet tests</summary>
+<summary style="font-size:larger;"><b>Automatic Hexlet tests</b></summary>
 
 Tests run on every commit. They are triggered by `.github/workflows/hexlet-check.yml` — do not delete or rename this file or the repository.
 
