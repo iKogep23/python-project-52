@@ -1,13 +1,18 @@
 from django.test import TestCase
 from django.urls import reverse
+
 from .models import User
 
 
 class UserCRUDTest(TestCase):
     def setUp(self):
         # Создаем двух пользователей: одного для действий, второго для проверки прав
-        self.user1 = User.objects.create_user(username="user1", password="Test-Password123!")
-        self.user2 = User.objects.create_user(username="user2", password="Test-Password123!")
+        self.user1 = User.objects.create_user(
+            username="user1", password="Test-Password123!"
+        )
+        self.user2 = User.objects.create_user(
+            username="user2", password="Test-Password123!"
+        )
 
         # Данные для создания нового пользователя через форму
         self.user_data = {
@@ -20,7 +25,9 @@ class UserCRUDTest(TestCase):
 
     # --- 1. РЕГИСТРАЦИЯ (Create) ---
     def test_user_create(self):
-        response = self.client.post(reverse("user_create"), data=self.user_data, follow=True)
+        response = self.client.post(
+            reverse("user_create"), data=self.user_data, follow=True
+        )
         # После регистрации редирект на логин
         self.assertRedirects(response, reverse("login"))
         self.assertContains(response, "Пользователь успешно зарегистрирован")
@@ -32,9 +39,9 @@ class UserCRUDTest(TestCase):
         response = self.client.post(
             reverse("login"),
             {"username": "user1", "password": "Test-Password123!"},
-            follow=True
+            follow=True,
         )
-        # После входа редирект на список пользователей (LOGIN_REDIRECT_URL = "user_list")
+        # После входа редирект на список пользователей
         self.assertRedirects(response, reverse("user_list"))
         self.assertContains(response, "Вы залогинены")
 
@@ -53,7 +60,7 @@ class UserCRUDTest(TestCase):
         response = self.client.post(
             reverse("user_update", args=[self.user1.pk]),
             {"username": "user1_updated", "first_name": "Новое", "last_name": "Имя"},
-            follow=True
+            follow=True,
         )
         self.assertRedirects(response, reverse("user_list"))
         self.assertContains(response, "Пользователь успешно изменен")
@@ -64,7 +71,9 @@ class UserCRUDTest(TestCase):
     def test_user_update_other_forbidden(self):
         self.client.login(username="user1", password="Test-Password123!")
         # user1 пытается отредактировать user2
-        response = self.client.get(reverse("user_update", args=[self.user2.pk]), follow=True)
+        response = self.client.get(
+            reverse("user_update", args=[self.user2.pk]), follow=True
+        )
         # Должен быть редирект на список с сообщением об ошибке
         self.assertRedirects(response, reverse("user_list"))
         self.assertContains(response, "У вас нет прав для изменения")
@@ -72,7 +81,9 @@ class UserCRUDTest(TestCase):
     # --- 6. УДАЛЕНИЕ СЕБЯ (Delete Self) ---
     def test_user_delete_self(self):
         self.client.login(username="user1", password="Test-Password123!")
-        response = self.client.post(reverse("user_delete", args=[self.user1.pk]), follow=True)
+        response = self.client.post(
+            reverse("user_delete", args=[self.user1.pk]), follow=True
+        )
         self.assertRedirects(response, reverse("user_list"))
         self.assertContains(response, "Пользователь успешно удален")
         self.assertFalse(User.objects.filter(pk=self.user1.pk).exists())
@@ -80,7 +91,9 @@ class UserCRUDTest(TestCase):
     # --- 7. УДАЛЕНИЕ ЧУЖОГО ПРОФИЛЯ (Запрещено) ---
     def test_user_delete_other_forbidden(self):
         self.client.login(username="user1", password="Test-Password123!")
-        response = self.client.get(reverse("user_delete", args=[self.user2.pk]), follow=True)
+        response = self.client.get(
+            reverse("user_delete", args=[self.user2.pk]), follow=True
+        )
         self.assertRedirects(response, reverse("user_list"))
         self.assertContains(response, "У вас нет прав для изменения")
 
@@ -91,17 +104,11 @@ class UserCRUDTest(TestCase):
         # LoginRequiredMixin перенаправляет на /login/?next=...
         self.assertRedirects(
             response,
-            f"{reverse('login')}?next={reverse('user_update', args=[self.user1.pk])}"
+            f"{reverse('login')}?next={reverse('user_update', args=[self.user1.pk])}",
         )
 
     # --- 9. СПИСОК ПОЛЬЗОВАТЕЛЕЙ ---
     def test_user_list_view(self):
-        # Если в UserListView нет LoginRequiredMixin, то доступно всем.
-        # Если есть — раскомментируйте проверку ниже:
-        # self.client.logout()
-        # response = self.client.get(reverse("user_list"))
-        # self.assertRedirects(response, f"{reverse('login')}?next={reverse('user_list')}")
-
         self.client.login(username="user1", password="Test-Password123!")
         response = self.client.get(reverse("user_list"))
         self.assertEqual(response.status_code, 200)

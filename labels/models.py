@@ -7,7 +7,7 @@ class Label(models.Model):
 
     def __str__(self):
         return self.name
-    
+
     def delete(self, *args, **kwargs):
         if self.task_set.exists():
             raise models.ProtectedError("Невозможно удалить метку", [self])

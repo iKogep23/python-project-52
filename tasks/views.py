@@ -1,13 +1,19 @@
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
-from django_filters.views import FilterView
-from .filters import TaskFilter
 from django.shortcuts import redirect
-from django.contrib import messages
-from .models import Task
+from django.urls import reverse_lazy
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    UpdateView,
+)
+from django_filters.views import FilterView
+
+from .filters import TaskFilter
 from .forms import TaskForm
+from .models import Task
 
 
 class TaskListView(LoginRequiredMixin, FilterView):
@@ -16,7 +22,9 @@ class TaskListView(LoginRequiredMixin, FilterView):
     context_object_name = "tasks"
     filterset_class = TaskFilter
 
-    def get_queryset(self):  # Убираем дубликаты. Без этого Django может не справиться на сложных запросах
+    def get_queryset(
+        self,
+    ):  # Убираем дубликаты. Без этого Django может не справиться на сложных запросах
         return super().get_queryset().distinct()
 
 
@@ -47,7 +55,9 @@ class TaskUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     success_message = "Задача успешно изменена"
 
 
-class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, DeleteView):
+class TaskDeleteView(
+    LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, DeleteView
+):
     model = Task
     template_name = "tasks/task_delete.html"
     success_url = reverse_lazy("task_list")

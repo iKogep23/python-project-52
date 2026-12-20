@@ -21,6 +21,9 @@ setup: install collectstatic migrate
 test:
 	uv run python manage.py test
 
+lint:
+	uv run ruff check .
+
 run:
 	uv run python manage.py runserver
 

@@ -1,9 +1,11 @@
 import django_filters
 from django import forms
 from django.contrib.auth import get_user_model
-from .models import Task
-from statuses.models import Status
+
 from labels.models import Label
+from statuses.models import Status
+
+from .models import Task
 
 User = get_user_model()
 
@@ -29,7 +31,6 @@ class TaskFilter(django_filters.FilterSet):
         label="Только свои задачи",
         widget=forms.CheckboxInput,
     )
-
 
     class Meta:
         model = Task

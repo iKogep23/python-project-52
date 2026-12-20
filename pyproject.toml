@@ -31,8 +31,22 @@ dev = [
     "ruff>=0.17.4",
 ]
 
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+	"E",	# pycodestyle errors
+	"W",	# pycodestyle warnings
+	"F",	# pyflakes
+	"I",	# isort (сортировка импортов)
+	"DJ",	# flake8-django (проверки для Django)
+]
+
 [tool.ruff.lint.per-file-ignores]
 "*/migrations/*" = ["E501"]
+"./task_manager/settings.py" = ["E501"]
 "*/models.py" = ["F401"]
 "*/admin.py" = ["F401"]
 "*/tests.py" = ["F401"]

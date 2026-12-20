@@ -4,23 +4,24 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('labels', '0001_initial'),
-        ('tasks', '0001_initial'),
+        ("labels", "0001_initial"),
+        ("tasks", "0001_initial"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='task',
-            name='labels',
+            model_name="task",
+            name="labels",
         ),
         migrations.DeleteModel(
-            name='Label',
+            name="Label",
         ),
         migrations.AddField(
-            model_name='task',
-            name='labels',
-            field=models.ManyToManyField(blank=True, to='labels.label', verbose_name='Метки'),
+            model_name="task",
+            name="labels",
+            field=models.ManyToManyField(
+                blank=True, to="labels.label", verbose_name="Метки"
+            ),
         ),
     ]
