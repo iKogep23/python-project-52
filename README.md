@@ -174,4 +174,4 @@ make lint
 
 ## About project
 This is the fourth training project of the ["Python Developer"](https://ru.hexlet.io/programs/python) course on [Hexlet.io](https://hexlet.io) - programming school.
-:octocat: GitHub: [@iKogep23](https://github.com/iKogep23)
+<img src="https://githubassets.com" width="20" height="20" align="absmiddle" alt=":octocat:"> GitHub: [iKogep23](https://github.com/iKogep23)
