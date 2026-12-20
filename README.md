@@ -117,7 +117,7 @@ There are two database options supported in this project: **PostgreSQL** and **S
 </details>
 
 <details>
-<summary style="font-size:x-large;"><b>Environment Variables</b></summary>
+<summary><h2>Environment Variables</h2></summary>
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
@@ -152,7 +152,7 @@ make lint
 - Task filtering: by status, assignee, label, and "only my tasks"
 
 <details>
-<summary style="font-size:x-large;"><b>Project Structure</b></summary>
+<summary><h2>Project Structure</h2></summary>
 
 ```text
 .
@@ -172,7 +172,7 @@ make lint
 </details>
 
 <details>
-<summary style="font-size:xx-large;"><b>Automatic Hexlet tests</b></summary>
+<summary><h2>Automatic Hexlet tests</h2></summary>
 
 Tests run on every commit. They are triggered by `.github/workflows/hexlet-check.yml` — do not delete or rename this file or the repository.
 
