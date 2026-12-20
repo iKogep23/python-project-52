@@ -100,7 +100,7 @@ There are two database options supported in this project: **PostgreSQL** and **S
    ```
    By default, the server will be available at http://127.0.0.1:8000/
 
-## Commands
+<details>## Useful commands
 
 | Command | Description |
 | :--- | :--- |
@@ -113,8 +113,9 @@ There are two database options supported in this project: **PostgreSQL** and **S
 | `make test` | Run all tests |
 | `make lint` | Run Ruff check and format check |
 | `make render-start` | Start Gunicorn server (used in production) |
+</details>
 
-## Environment Variables
+<details>## Environment Variables
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
@@ -124,6 +125,7 @@ There are two database options supported in this project: **PostgreSQL** and **S
 | `ALLOWED_HOSTS` | yes (in production) | Comma-separated list of allowed hosts |
 | `SENTRY_DSN` | no | DSN for Sentry error tracking. Disabled if not set |
 | `SENTRY_ENVIRONMENT` | no | Sentry environment (e.g. `production`). Default is `development` |
+</details>
 
 ## Deployment
 
@@ -147,7 +149,7 @@ make lint
 - Task CRUD, deletion only by the author, automatic author assignment
 - Task filtering: by status, assignee, label, and "only my tasks"
 
-## Project Structure
+<details>## Project Structure
 
 ```text
 .
@@ -164,6 +166,7 @@ make lint
 ├── pyproject.toml
 └── uv.lock
 ```
+</details>
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>
@@ -174,4 +177,5 @@ make lint
 
 ## About project
 This is the fourth training project of the ["Python Developer"](https://ru.hexlet.io/programs/python) course on [Hexlet.io](https://hexlet.io) - programming school
+
 :octocat: GitHub: [iKogep23](https://github.com/iKogep23)
