@@ -8,9 +8,7 @@
   {% csrf_token %}
   {% for field in form %}
     <div class="mb-4 [&_input]:w-full [&_input]:border-gray-400">
-      <label for="{{ field.id_for_label }}" class="block font-medium text-gray-800 mb-1">
-        {{ field.label }}:
-      </label>
+      <label for="{{ field.id_for_label }}" class="block font-medium text-gray-800 mb-1">{{ field.label }}:</label>
       {% if field.help_text %}
         <div class="text-gray-500 text-sm mb-1">
           {{ field.help_text|safe }}
