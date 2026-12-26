@@ -1,6 +1,7 @@
 # Task Manager (Python)
 
 [![hexlet-check](https://github.com/iKogep23/python-project-52/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/iKogep23/python-project-52/actions)
+[![CI](https://github.com/iKogep23/python-project-52/actions/workflows/ci.yml/badge.svg)](https://github.com/iKogep23/python-project-52/actions/workflows/ci.yml)
 
 A training project — a task manager built with Django. It lets you manage tasks, assign assignees, set statuses and labels, and filter the task list.
 
