@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.messages.views import SuccessMessageMixin
@@ -33,6 +34,12 @@ class UserUpdateView(
     template_name = "users/user_update.html"
     success_url = reverse_lazy("user_list")
     success_message = "Пользователь успешно изменен"
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        if form.cleaned_data.get("password1"):
+            update_session_auth_hash(self.request, self.object)
+        return response
 
     def test_func(self):
         return self.request.user.pk == self.kwargs["pk"]

@@ -54,7 +54,7 @@ class UserCRUDTest(TestCase):
         self.assertRedirects(response, reverse("login"))
         self.assertContains(response, "Вы разлогинены")
 
-    # --- 4. РЕДАКТИРОВАНИЕ СЕБЯ (Update Self) ---
+    # --- 4. РЕДАКТИРОВАНИЕ СЕБЯ БЕЗ ПАРОЛЯ (Update Self) ---
     def test_user_update_self(self):
         self.client.login(username="user1", password="Test-Password123!")
         response = self.client.post(
@@ -114,3 +114,22 @@ class UserCRUDTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "user1")
         self.assertContains(response, "user2")
+
+    # --- 10. РЕДАКТИРОВАНИЕ СВОЕГО ПАРОЛЯ (Update Password) ---
+    def test_user_update_password(self):
+        self.client.login(username="user1", password="Test-Password123!")
+        response = self.client.post(
+            reverse("user_update", args=[self.user1.pk]),
+            {
+                "username": "user1",
+                "first_name": "Иван",
+                "last_name": "Иванов",
+                "password1": "New-Password123!",
+                "password2": "New-Password123!",
+            },
+            follow=True,
+        )
+        self.assertRedirects(response, reverse("user_list"))
+        self.assertContains(response, "Пользователь успешно изменен")
+        self.user1.refresh_from_db()
+        self.assertTrue(self.user1.check_password("New-Password123!"))
