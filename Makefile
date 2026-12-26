@@ -1,4 +1,6 @@
-.PHONY: install collectstatic migrate build setup run render-start
+PORT ?= 8000
+
+.PHONY: install collectstatic migrate build-css build setup test lint run start render-start
 
 install:
 	uv sync --locked
@@ -27,5 +29,8 @@ lint:
 run:
 	uv run python manage.py runserver
 
+start:
+	uv run gunicorn task_manager.wsgi:application --bind 0.0.0.0:$(PORT)
+
 render-start:
-	uv run gunicorn task_manager.wsgi
+	uv run gunicorn task_manager.wsgi:application --bind 0.0.0.0:$(PORT)
