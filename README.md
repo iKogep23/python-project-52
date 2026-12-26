@@ -151,6 +151,20 @@ make lint
 - Task CRUD, deletion only by the author, automatic author assignment
 - Task filtering: by status, assignee, label, and "only my tasks"
 
+## Continuous Integration
+
+The repository uses [GitHub Actions](https://github.com/features/actions) to run linting and tests automatically.
+
+Workflow file: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+
+On every push to `main` and on every pull request, the workflow:
+
+1. Installs dependencies with `uv sync --locked`
+2. Runs `make lint` (Ruff check + format check)
+3. Runs `make test` (Django test suite)
+
+The CI status is shown by the badge at the top of this README. A red badge means the latest run failed — check the **Actions** tab on GitHub for details.
+
 <details>
 <summary><h2>Project Structure</h2></summary>
 
